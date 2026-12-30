@@ -39,6 +39,36 @@ profile:
       </footer>
     </blockquote>
 
+# Add a URL to activate a button. Empty fields stay visible but disabled.
+featured_papers:
+  - venue: CAC 2026
+    title: "UniTAD: A Unified Temporal Reliability Framework for One-Stage Action Detection"
+    authors: "<strong>Jiamu Han</strong>, Yumeng Wang*, Yuebo Meng, and Jiayi Guo"
+    proceedings: Accepted to the China Automation Congress (CAC), 2026
+    figures:
+      - file: unitad-fig2.jpg
+        alt: UniTAD framework for reliability-aware temporal action detection
+        width: 2048
+        height: 1053
+    paper: ""
+    github: ""
+    website: ""
+  - venue: CICTP 2025
+    title: Exploring the Generative Impact of Building Layout and Functional Distribution on Campus Mobility Using Diffusion Models
+    authors: "<strong>Jiamu Han</strong>, Yutian Dang, and Kaiping Wang"
+    proceedings: Proceedings of the CICTP 2025
+    figures:
+      - file: cictp-fig1.jpg
+        alt: Vectorized campus map
+        width: 480
+        height: 565
+      - file: cictp-fig2.jpg
+        alt: Building layout and distribution of points of interest
+        width: 649
+        height: 596
+    paper: "https://doi.org/10.1061/9780784486269.260"
+    github: ""
+    website: ""
 selected_papers: false
 social: true
 
@@ -64,32 +94,40 @@ I also explore **fine-grained 3D human interaction understanding** and **robust 
 
 ## selected publications
 
+{% assign resources = 'paper,github,website' | split: ',' %}
+{% assign icons = 'fa-regular fa-file,fa-brands fa-github,fa-solid fa-globe' | split: ',' %}
+{% for paper in page.featured_papers %}
 <div class="selected-publication">
   <div class="selected-publication__media">
-    <div class="selected-publication__venue">CAC 2026</div>
-    <img class="selected-publication__image" src="{{ '/assets/img/unitad-cac-2026-fig2.webp' | relative_url }}" alt="Overall framework of the proposed reliability-aware temporal action detection method" decoding="async" loading="lazy" />
+    <div class="selected-publication__venue">{{ paper.venue | escape }}</div>
+    <div class="selected-publication__figures">
+      {% for figure in paper.figures %}
+      <img class="selected-publication__image" src="{{ figure.file | prepend: '/assets/img/' | relative_url }}"
+           alt="{{ figure.alt | escape }}" width="{{ figure.width }}" height="{{ figure.height }}"
+           loading="lazy" decoding="async" data-zoomable tabindex="0" role="button"
+           aria-label="Enlarge {{ figure.alt | escape }}"
+           onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" />
+      {% endfor %}
+    </div>
   </div>
   <div class="selected-publication__content">
-    <div class="selected-publication__title">UniTAD: A Unified Temporal Reliability Framework for One-Stage Action Detection</div>
-    <div class="selected-publication__authors"><strong>Jiamu Han</strong>, Yumeng Wang*, Yuebo Meng, and Jiayi Guo</div>
-    <div class="selected-publication__proceedings">Accepted to the China Automation Congress (CAC), 2026</div>
-  </div>
-</div>
-
-<div class="selected-publication">
-  <div class="selected-publication__media">
-    <div class="selected-publication__venue">CICTP 2025</div>
-    <img class="selected-publication__image" src="{{ '/assets/img/cictp-fig1-fig2.jpg' | relative_url }}" alt="Campus vectorized environment and detailed building and point-of-interest distribution" decoding="async" loading="lazy" />
-  </div>
-  <div class="selected-publication__content">
-    <div class="selected-publication__title">Exploring the Generative Impact of Building Layout and Functional Distribution on Campus Mobility Using Diffusion Models</div>
-    <div class="selected-publication__authors"><strong>Jiamu Han</strong>, Yutian Dang, and Kaiping Wang</div>
-    <div class="selected-publication__proceedings">Proceedings of the CICTP 2025</div>
+    <div class="selected-publication__title">{{ paper.title | escape }}</div>
+    <div class="selected-publication__authors">{{ paper.authors }}</div>
+    <div class="selected-publication__proceedings">{{ paper.proceedings | escape }}</div>
     <div class="selected-publication__links">
-      <a class="selected-publication__link" href="https://doi.org/10.1061/9780784486269.260" target="_blank" rel="external nofollow noopener">PAPER</a>
+      {% for resource in resources %}
+        {% assign url = paper[resource] | strip %}
+        {% capture label %}<i class="{{ icons[forloop.index0] }}" aria-hidden="true"></i>{{ resource | upcase }}{% endcapture %}
+        {% if url != empty %}
+          <a class="selected-publication__link" href="{{ url | relative_url | escape }}" target="_blank" rel="external nofollow noopener">{{ label }}</a>
+        {% else %}
+          <button class="selected-publication__link" type="button" disabled>{{ label }}</button>
+        {% endif %}
+      {% endfor %}
     </div>
   </div>
 </div>
+{% endfor %}
 
 ## Education
 
