@@ -7,7 +7,9 @@ nav: true
 nav_order: 2
 ---
 
-My research interests lie in **video understanding and computer vision**. I am particularly interested in how models represent temporal structure, identify meaningful action instances, and reason about human motion and interactions.
+> When two actions look alike, which moments reveal the difference?
+
+Think of bringing your palms together and rubbing your hands. A single frame may look the same in both cases. The way the hands move relative to each other over the next few frames can tell them apart. I study how video models can use such cues to recognize actions and locate them in time.
 
 ## Temporal Action Detection
 

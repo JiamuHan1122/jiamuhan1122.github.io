@@ -18,7 +18,7 @@ cv:
         start_date: 2026
         highlights:
           - School of Artificial Intelligence and Robotics.
-          - Research focus: video understanding, temporal action detection, and action recognition.
+          - "Research focus: video understanding, temporal action detection, and action recognition."
 
       - institution: Xi'an University of Architecture and Technology
         location: Xi'an, China
@@ -28,7 +28,7 @@ cv:
         end_date: 2026
         highlights:
           - School of Information and Control Engineering.
-          - Undergraduate thesis: Research on Temporal Action Detection Algorithms for Video Data.
+          - "Undergraduate thesis: Research on Temporal Action Detection Algorithms for Video Data."
 
     Awards:
       - title: Special Prize, 19th Shaanxi Undergraduate Excellent Graduation Project (Thesis) Competition for Automation-related Majors
@@ -56,12 +56,44 @@ cv:
         date: 2024
         awarder: China Collegiate Computing Competition
 
+    # Shared by the homepage, Publications and CV. Keep newest first.
+    # Set selected to false to omit a paper from the homepage only.
+    # Leave paper, github or website empty to disable its button.
     Publications:
-      - title: Exploring the Generative Impact of Building Layout and Functional Distribution on Campus Mobility Using Diffusion Models
-        authors:
-          - Jiamu Han
-          - Y. Dang
-          - K. Wang
+      - id: unitad
+        selected: true
+        publisher: CAC 2026
+        title: "UniTAD: A Unified Temporal Reliability Framework for One-Stage Action Detection"
+        authors: [Jiamu Han, Yumeng Wang, Yuebo Meng, Jiayi Guo]
+        corresponding: Yumeng Wang
+        proceedings: Accepted to the China Automation Congress (CAC), 2026
+        summary: UniTAD weighs how consistent visual cues are over time to distinguish actions from background and refine their start and end times.
+        figures:
+          - file: unitad-fig2.jpg
+            alt: UniTAD framework for reliability-aware temporal action detection
+            width: 2048
+            height: 1053
+        paper: ""
+        github: ""
+        website: ""
+
+      - id: campus-mobility
+        selected: true
         publisher: CICTP 2025
-        releaseDate: 2025
-        url: https://ascelibrary.org/doi/10.1061/9780784486269.260
+        title: Exploring the Generative Impact of Building Layout and Functional Distribution on Campus Mobility Using Diffusion Models
+        authors: [Jiamu Han, Yutian Dang, Kaiping Wang]
+        corresponding: Kaiping Wang
+        proceedings: Proceedings of CICTP 2025
+        summary: We use a diffusion model to predict shared-bike trips on the Tsinghua University campus from building layouts and points of interest.
+        figures:
+          - file: cictp-fig1.jpg
+            alt: Vectorized campus map
+            width: 480
+            height: 565
+          - file: cictp-fig2.jpg
+            alt: Building layout and distribution of points of interest
+            width: 649
+            height: 596
+        paper: "https://doi.org/10.1061/9780784486269.260"
+        github: ""
+        website: ""

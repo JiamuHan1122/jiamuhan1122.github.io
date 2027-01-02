@@ -1,0 +1,46 @@
+{% assign resources = 'paper,github,website' | split: ',' %}
+{% assign icons = 'fa-regular fa-file,fa-brands fa-github,fa-solid fa-globe' | split: ',' %}
+{% for paper in site.data.cv.cv.sections.Publications %}
+{% if include.selected and paper.selected != true %}{% continue %}{% endif %}
+<div class="selected-publication" id="{{ paper.id | escape }}">
+  {% unless include.compact %}
+  <div class="selected-publication__media">
+    <div class="selected-publication__venue">{{ paper.publisher | escape }}</div>
+    <div class="selected-publication__figures">
+      {% for figure in paper.figures %}
+      <img class="selected-publication__image" src="{{ figure.file | prepend: '/assets/img/' | relative_url }}"
+           alt="{{ figure.alt | escape }}" width="{{ figure.width }}" height="{{ figure.height }}"
+           loading="lazy" decoding="async" data-zoomable tabindex="0" role="button"
+           aria-label="Enlarge {{ figure.alt | escape }}"
+           onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" />
+      {% endfor %}
+    </div>
+  </div>
+  {% endunless %}
+  <div class="selected-publication__content">
+    <div class="selected-publication__title">{{ paper.title | escape }}</div>
+    <div class="selected-publication__authors">
+      {%- for author in paper.authors -%}
+        {%- unless forloop.first -%}{% if forloop.last %}, and {% else %}, {% endif %}{%- endunless -%}
+        {%- if author == site.data.cv.cv.name -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
+        {%- if author == paper.corresponding -%}<sup title="Corresponding author">*</sup>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="selected-publication__proceedings">{{ paper.proceedings | escape }}</div>
+    {% unless include.compact %}
+    <div class="selected-publication__summary">{{ paper.summary | escape }}</div>
+    <div class="selected-publication__links">
+      {% for resource in resources %}
+        {% assign url = paper[resource] | strip %}
+        {% capture label %}<i class="{{ icons[forloop.index0] }}" aria-hidden="true"></i>{{ resource | upcase }}{% endcapture %}
+        {% if url != empty %}
+          <a class="selected-publication__link" href="{{ url | relative_url | escape }}" target="_blank" rel="external nofollow noopener">{{ label }}</a>
+        {% else %}
+          <button class="selected-publication__link" type="button" disabled>{{ label }}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endunless %}
+  </div>
+</div>
+{% endfor %}

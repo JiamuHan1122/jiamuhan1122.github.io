@@ -1,0 +1,15 @@
+<section>
+  <h2 id="education">Education</h2>
+  <ol class="jh-timeline">
+    {% for degree in site.data.cv.cv.sections.Education %}
+    <li>
+      <div class="jh-degree">
+        <strong>{{ degree.studyType | replace: 'Bachelor of Engineering', 'B.Eng.' }} in {{ degree.area }}</strong>
+        <span>{{ degree.start_date }}–{{ degree.end_date | default: 'Present' }}</span>
+      </div>
+      <div>{{ degree.highlights.first | remove: '.' }}, {{ degree.institution }}</div>
+      {% if degree.end_date %}<div class="jh-thesis">Undergraduate thesis <em>{{ degree.highlights.last | remove_first: 'Undergraduate thesis: ' }}</em></div>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

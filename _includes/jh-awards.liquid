@@ -1,0 +1,14 @@
+{% assign awards = site.data.cv.cv.sections.Awards %}
+{% assign count = include.limit | default: awards.size %}
+<section>
+  <div class="jh-heading">
+    <h2 id="honors--awards">Honors &amp; Awards</h2>
+    {% if count < awards.size %}<a href="{{ '/cv/' | relative_url }}#honors--awards">All awards <span aria-hidden="true">→</span></a>{% endif %}
+  </div>
+  <ul class="jh-rows">
+    {% for award in awards limit:count %}
+    {% assign prize = award.title | split: ', ' | first %}
+    <li><time>{{ award.date }}</time><span><strong>{{ prize }}</strong>{{ award.title | remove_first: prize }}</span></li>
+    {% endfor %}
+  </ul>
+</section>

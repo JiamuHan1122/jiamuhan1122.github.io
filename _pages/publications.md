@@ -2,11 +2,9 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Peer-reviewed publications and research papers.
+description: "Conference papers · * Corresponding author"
 nav: true
 nav_order: 3
 ---
 
-<div class="publications">
-{% bibliography %}
-</div>
+{% include jh-papers.liquid %}

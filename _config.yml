@@ -11,10 +11,10 @@ contact_note: >
 description: >
   Jiamu Han is a master's student in Intelligent Science and Technology at Xi'an University of Architecture and Technology. His research interests include video understanding, temporal action detection, action recognition, 3D human interaction understanding, and multimodal learning.
 footer_text: >
-  © 2026 Jiamu Han · Xi'an University of Architecture and Technology. Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+  Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
 keywords: Jiamu Han, video understanding, temporal action detection, action recognition, computer vision, artificial intelligence
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: jim-favicon.svg # custom Jim wordmark favicon in /assets/img/
+icon: jim-favicon.svg # custom eyes and star favicon in /assets/img/
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
 
 url: https://jiamuhan1122.github.io
@@ -479,7 +479,7 @@ enable_darkmode: true # enables the light/dark theme toggle
 enable_navbar_social: true # enables displaying social links in the navbar on the about page
 enable_project_categories: true # enables categorization of projects into multiple categories
 enable_medium_zoom: true # enables image zoom feature (as on medium.com)
-enable_progressbar: false # keep the page visually quiet
+enable_progressbar: true
 enable_video_embedding: false # enables video embedding for bibtex entries. If false, the button opens the video link in a new window.
 
 # -----------------------------------------------------------------------------
