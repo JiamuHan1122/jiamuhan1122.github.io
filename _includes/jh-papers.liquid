@@ -2,7 +2,7 @@
 {% assign icons = 'fa-regular fa-file,fa-brands fa-github,fa-solid fa-globe' | split: ',' %}
 {% for paper in site.data.cv.cv.sections.Publications %}
 {% if include.selected and paper.selected != true %}{% continue %}{% endif %}
-<div class="selected-publication" id="{{ paper.id | escape }}">
+<div class="selected-publication" id="{{ paper.id | escape }}" style="scroll-margin-top: 5rem">
   {% unless include.compact %}
   <div class="selected-publication__media">
     <div class="selected-publication__venue">{{ paper.publisher | escape }}</div>
